@@ -1,0 +1,192 @@
+[
+  {
+    "id": 1,
+    "name": "Veermata Jijabai Technological Institute (VJTI)",
+    "district": "Mumbai",
+    "branch": "Computer Engineering",
+    "stream": "engineering",
+    "type": "Government",
+    "fee": 85000,
+    "naac": "A++",
+    "affiliation": "Mumbai University",
+    "cutoff": {
+      "OPEN": 99.20,
+      "OBC": 97.50,
+      "SC": 92.00,
+      "ST": 85.00,
+      "EWS": 96.00,
+      "VJ": 90.00
+    }
+  },
+  {
+    "id": 2,
+    "name": "Veermata Jijabai Technological Institute (VJTI)",
+    "district": "Mumbai",
+    "branch": "Information Technology",
+    "stream": "engineering",
+    "type": "Government",
+    "fee": 85000,
+    "naac": "A++",
+    "affiliation": "Mumbai University",
+    "cutoff": {
+      "OPEN": 98.80,
+      "OBC": 96.80,
+      "SC": 90.00,
+      "ST": 83.00,
+      "EWS": 95.00,
+      "VJ": 88.00
+    }
+  },
+  {
+    "id": 3,
+    "name": "College of Engineering Pune (COEP)",
+    "district": "Pune",
+    "branch": "Computer Engineering",
+    "stream": "engineering",
+    "type": "Government",
+    "fee": 92000,
+    "naac": "A++",
+    "affiliation": "SPPU",
+    "cutoff": {
+      "OPEN": 99.00,
+      "OBC": 97.00,
+      "SC": 91.00,
+      "ST": 84.00,
+      "EWS": 95.50,
+      "VJ": 89.00
+    }
+  },
+  {
+    "id": 4,
+    "name": "College of Engineering Pune (COEP)",
+    "district": "Pune",
+    "branch": "Information Technology",
+    "stream": "engineering",
+    "type": "Government",
+    "fee": 92000,
+    "naac": "A++",
+    "affiliation": "SPPU",
+    "cutoff": {
+      "OPEN": 98.50,
+      "OBC": 96.50,
+      "SC": 90.00,
+      "ST": 83.00,
+      "EWS": 94.50,
+      "VJ": 88.00
+    }
+  },
+  {
+    "id": 5,
+    "name": "Pune Institute of Computer Technology (PICT)",
+    "district": "Pune",
+    "branch": "Computer Engineering",
+    "stream": "engineering",
+    "type": "Private",
+    "fee": 175000,
+    "naac": "A+",
+    "affiliation": "SPPU",
+    "cutoff": {
+      "OPEN": 97.50,
+      "OBC": 94.00,
+      "SC": 85.00,
+      "ST": 78.00,
+      "EWS": 91.00,
+      "VJ": 83.00
+    }
+  },
+  {
+    "id": 6,
+    "name": "VNIT Nagpur",
+    "district": "Nagpur",
+    "branch": "Computer Engineering",
+    "stream": "engineering",
+    "type": "Government",
+    "fee": 72000,
+    "naac": "A++",
+    "affiliation": "NIT",
+    "cutoff": {
+      "OPEN": 99.50,
+      "OBC": 98.00,
+      "SC": 94.00,
+      "ST": 88.00,
+      "EWS": 97.00,
+      "VJ": 92.00
+    }
+  },
+  {
+    "id": 7,
+    "name": "Government College of Engineering Nagpur",
+    "district": "Nagpur",
+    "branch": "Computer Engineering",
+    "stream": "engineering",
+    "type": "Government",
+    "fee": 78000,
+    "naac": "A",
+    "affiliation": "RTMNU",
+    "cutoff": {
+      "OPEN": 93.00,
+      "OBC": 88.50,
+      "SC": 78.00,
+      "ST": 69.00,
+      "EWS": 84.50,
+      "VJ": 75.50
+    }
+  },
+  {
+    "id": 8,
+    "name": "K.K. Wagh Institute of Engineering",
+    "district": "Nashik",
+    "branch": "Computer Engineering",
+    "stream": "engineering",
+    "type": "Aided",
+    "fee": 55000,
+    "naac": "A",
+    "affiliation": "SPPU",
+    "cutoff": {
+      "OPEN": 88.00,
+      "OBC": 82.00,
+      "SC": 71.00,
+      "ST": 62.00,
+      "EWS": 79.00,
+      "VJ": 69.00
+    }
+  },
+  {
+    "id": 9,
+    "name": "Bombay College of Pharmacy",
+    "district": "Mumbai",
+    "branch": "B.Pharm",
+    "stream": "pharmacy",
+    "type": "Aided",
+    "fee": 48000,
+    "naac": "A+",
+    "affiliation": "Mumbai University",
+    "cutoff": {
+      "OPEN": 97.00,
+      "OBC": 93.00,
+      "SC": 84.00,
+      "ST": 76.00,
+      "EWS": 90.00,
+      "VJ": 82.00
+    }
+  },
+  {
+    "id": 10,
+    "name": "Poona College of Pharmacy",
+    "district": "Pune",
+    "branch": "B.Pharm",
+    "stream": "pharmacy",
+    "type": "Aided",
+    "fee": 42000,
+    "naac": "A",
+    "affiliation": "SPPU",
+    "cutoff": {
+      "OPEN": 89.00,
+      "OBC": 84.00,
+      "SC": 74.00,
+      "ST": 65.00,
+      "EWS": 80.00,
+      "VJ": 71.00
+    }
+  }
+]

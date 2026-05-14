@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Predict College - CET Counselor</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+
+  <!-- Our custom CSS -->
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="brand"><a href="index.html" style="text-decoration:none;color:inherit;">CET <span>Counselor</span></a></div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="predict.html">Predict College</a>
+    </div>
+  </nav>
+
+  <!-- PAGE TITLE -->
+  <div class="page-title">
+    <h2>Find Your College</h2>
+    <p>Fill in your details below and we'll show you the best matching colleges</p>
+  </div>
+
+  <!-- FORM SECTION -->
+  <section class="form-section">
+    <div class="form-card">
+
+      <div class="form-group">
+        <label>Stream</label>
+        <select id="stream">
+          <option value="">-- Select Stream --</option>
+          <option value="engineering">Engineering (PCM)</option>
+          <option value="pharmacy">Pharmacy (PCB / PCM)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Your MHT-CET Percentile</label>
+        <input type="number" id="percentile" placeholder="e.g. 87.50" min="0" max="100" step="0.01"/>
+      </div>
+
+      <div class="form-group">
+        <label>Your Category</label>
+        <select id="category">
+          <option value="OPEN">OPEN (General)</option>
+          <option value="OBC">OBC</option>
+          <option value="SC">SC</option>
+          <option value="ST">ST</option>
+          <option value="EWS">EWS</option>
+          <option value="VJ">VJ / NT</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Preferred District</label>
+        <select id="district">
+          <option value="all">All Maharashtra</option>
+          <option value="Mumbai">Mumbai</option>
+          <option value="Pune">Pune</option>
+          <option value="Nagpur">Nagpur</option>
+          <option value="Nashik">Nashik</option>
+          <option value="Aurangabad">Aurangabad</option>
+          <option value="Thane">Thane</option>
+          <option value="Navi Mumbai">Navi Mumbai</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Preferred Branch <span style="color:rgba(255,255,255,0.3);font-size:13px;">(Optional)</span></label>
+        <select id="branch">
+          <option value="all">All Branches</option>
+          <option value="Computer Engineering">Computer Engineering</option>
+          <option value="Information Technology">Information Technology</option>
+          <option value="Electronics">Electronics & Telecom</option>
+          <option value="Mechanical Engineering">Mechanical Engineering</option>
+          <option value="Civil Engineering">Civil Engineering</option>
+          <option value="AIDS">AI & Data Science</option>
+          <option value="B.Pharm">B.Pharmacy</option>
+          <option value="Pharm D">Pharm D</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>College Type</label>
+        <select id="collegeType">
+          <option value="all">All Types</option>
+          <option value="Government">Government</option>
+          <option value="Aided">Government Aided</option>
+          <option value="Private">Private</option>
+        </select>
+      </div>
+
+      <div class="form-buttons">
+        <button onclick="predict()">🔍 Predict Colleges</button>
+        <button class="btn-reset" onclick="resetForm()">Reset</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RESULTS SECTION (hidden by default) -->
+  <section id="resultsSection" style="display:none;">
+
+    <!-- Summary -->
+    <div class="results-summary">
+      <div>
+        <div class="summary-label">Showing results for</div>
+        <div id="summaryText" class="summary-value"></div>
+      </div>
+      <div class="summary-tags">
+        <span id="countSafe" class="tag-safe"></span>
+        <span id="countModerate" class="tag-moderate"></span>
+        <span id="countReach" class="tag-reach"></span>
+      </div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs">
+      <button class="tab-active" onclick="filterResults('all', this)">All</button>
+      <button onclick="filterResults('Safe', this)">✅ Safe</button>
+      <button onclick="filterResults('Moderate', this)">🟡 Moderate</button>
+      <button onclick="filterResults('Reach', this)">🔴 Reach</button>
+    </div>
+
+    <!-- College Cards -->
+    <div id="collegeList" class="college-list"></div>
+
+    <!-- No Results Message -->
+    <div id="noResults" style="display:none;" class="no-results">
+      <div>😕</div>
+      <p>No colleges found. Try changing your filters.</p>
+    </div>
+
+  </section>
+
+<!-- COMPARE BAR (fixed at bottom) -->
+  <div id="compareBar" class="compare-bar">
+    <div>
+      <span class="compare-bar-text">Comparing </span>
+      <span id="compareCount" class="compare-bar-count">0</span>
+      <span class="compare-bar-text"> colleges</span>
+    </div>
+    <div class="compare-bar-buttons">
+      <button onclick="clearCompare()">Clear</button>
+      <button onclick="goToCompare()">⚖️ Compare Now</button>
+    </div>
+  </div>
+
+  <!-- COMPARE MODAL -->
+  <div id="compareModal" class="compare-modal-overlay" style="display:none;">
+    <div class="compare-modal-box">
+      <div class="compare-modal-header">
+        <h2>College Comparison</h2>
+        <button onclick="closeCompare()">✕</button>
+      </div>
+      <div id="compareContent"></div>
+    </div>
+  </div>
+
+  <!-- JS Files -->
+  <script src="js/data.js"></script>
+  <script src="js/predict.js"></script>
+
+</body>
+</html>
